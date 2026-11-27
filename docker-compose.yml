@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: uzum_btp_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-uzum}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env da kiritilishi shart}
+      POSTGRES_DB: ${POSTGRES_DB:-uzum_btp}
+      TZ: Asia/Tashkent
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

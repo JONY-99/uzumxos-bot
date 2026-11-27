@@ -1,0 +1,15 @@
+[Unit]
+Description=Uzum BTP Attendance Bot
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=botuser
+WorkingDirectory=/opt/uzum_btp_bot
+ExecStart=/opt/uzum_btp_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

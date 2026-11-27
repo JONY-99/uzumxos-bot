@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+google_credentials/*.json
+backups/*
+!backups/.gitkeep
+mock_sheets/*
+venv/
+.venv/
+*.db
